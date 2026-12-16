@@ -160,6 +160,43 @@ th{color:var(--muted);font-weight:600;font-size:.88em;text-transform:uppercase;l
 @keyframes shine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 @media (max-width:860px){.pn-grid{grid-template-columns:1fr 1fr}.pn-hero{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.slide.active .pn-card,.slide.active .pn-h,.slide.active .pn-hero,.pn-num{animation:none}}
+.sq-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sq-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;min-height:300px;cursor:pointer;overflow:hidden;transition:border-color .3s,transform .3s}
+.sq-card:hover{transform:translateY(-3px);border-color:var(--brand2)}
+.sq-n{position:absolute;inset-inline-end:12px;inset-block-start:-6px;font-size:84px;font-weight:900;line-height:1;color:var(--brand2);opacity:.12}
+.sq-card .q{font-size:clamp(18px,1.9vw,25px);line-height:1.2;margin-block-end:14px;max-width:85%}
+.sq-hint{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--brand2);animation:blink 1.6s ease-in-out infinite}
+.sq-ans{display:none}
+.sq-card.shown{border-color:var(--accent);box-shadow:0 0 30px rgba(255,122,160,.15)}
+.sq-card.shown .sq-hint{display:none}
+.sq-card.shown .sq-ans{display:block;animation:pop .45s ease both}
+.sq-ans .verdict{font-size:clamp(13px,1.2vw,16px);padding:5px 14px;margin-block-end:12px}
+.sq-line{display:flex;flex-direction:column;gap:2px;padding:8px 0;border-block-start:1px dashed var(--line)}
+.sq-line b{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.sq-line span{font-size:clamp(13px,1.25vw,17px);line-height:1.4}
+@keyframes blink{0%,100%{opacity:.45}50%{opacity:1}}
+.rm-head{display:grid;grid-template-columns:1fr 40px 1fr;gap:12px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-block-end:6px}
+.rm-row{display:grid;grid-template-columns:1fr 40px 1fr;gap:12px;align-items:stretch;margin-block-end:8px}
+.rm-risk,.rm-fix{border-radius:12px;padding:9px 14px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.rm-risk{background:rgba(242,107,56,.10);border:1px solid rgba(242,107,56,.35)}
+.rm-risk span{font-size:clamp(12px,1.1vw,15px);color:var(--muted)}
+.rm-fix{background:rgba(20,163,127,.10);border:1px solid rgba(20,163,127,.40)}
+.rm-risk b,.rm-fix b{font-size:clamp(14px,1.35vw,18px)}
+.rm-arr{align-self:center;justify-self:center;font-size:26px;color:var(--ok)}
+.gg{margin-block-start:16px;display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:center;padding:14px 18px 30px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.gg-lab{display:flex;flex-direction:column;gap:3px}.gg-lab span{font-size:13px;color:var(--muted)}
+.gg-track{position:relative;height:16px;border-radius:999px;background:rgba(255,255,255,.08);margin-inline-end:20px}
+.gg-fill{position:absolute;inset-block:0;inset-inline-start:0;width:100%;border-radius:999px;background:linear-gradient(90deg,rgba(242,107,56,.7) 0 33.33%,var(--ok) 33.33%)}
+.gg-mark{position:absolute;inset-block-start:-8px;width:3px;height:32px;background:var(--ink);transform:translateX(-50%);border-radius:2px}
+.gg-mark span{position:absolute;inset-block-start:36px;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:800}
+.gg-mark.tg span{transform:translateX(-100%)}
+.gg-mark.go span{color:var(--ok)}
+.gg-zero{position:absolute;inset-block-start:26px;inset-inline-start:0;font-size:12px;color:var(--muted)}
+.slide.active .rm-row{animation:pop .45s ease both;animation-delay:var(--d)}
+.slide.active .gg-fill{animation:grow2 1.4s ease both 1s}
+@keyframes grow2{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media (max-width:860px){.sq-grid{grid-template-columns:1fr}.gg{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.slide.active .rm-row,.slide.active .gg-fill,.sq-hint{animation:none}}
 </style>
 </head>
 <body>
@@ -267,23 +304,29 @@ th{color:var(--muted);font-weight:600;font-size:.88em;text-transform:uppercase;l
 </section>
 
 <!-- 6 Strategic questions -->
-<section class="slide">
+<section class="slide rv-group">
   <div class="top"><p class="kicker">5 · The three strategic questions</p><span class="who">🎤 David · ~1.5 min</span></div>
   <h2>Does Vicaro survive?</h2>
-  <div class="grid g3">
-    <div class="card center"><p class="q">Will Claude Code replace it?</p><span class="verdict v-part">Partly</span><p>Claude Code can review code.<br>Vicaro adds identity, rules, approvals and one audit log across mail, calendar, Git and Jira.</p></div>
-    <div class="card center"><p class="q">Will it replace the human?</p><span class="verdict v-yes">Changes the job</span><p>Takes the admin and first-pass review.<br>Humans approve; engineers fix.</p></div>
-    <div class="card center"><p class="q">Will AI kill the need?</p><span class="verdict v-part">At risk</span><p>Better models help it.<br>Microsoft, Slack and GitHub building agents threaten it.</p></div>
-  </div>
+  <div class="sq-grid"><div class="sq-card rv" tabindex="0"><span class="sq-n">01</span><p class="q">Will Claude Code replace it?</p><span class="sq-hint">Click to reveal</span>
+<div class="sq-ans"><span class="verdict v-part">Partly</span><div class="sq-line"><b>Threat</b><span>Claude Code can review code</span></div><div class="sq-line"><b>Our edge</b><span>Identity, rules, approvals and one audit log across mail, calendar, Git and Jira</span></div></div></div><div class="sq-card rv" tabindex="0"><span class="sq-n">02</span><p class="q">Will it replace the human?</p><span class="sq-hint">Click to reveal</span>
+<div class="sq-ans"><span class="verdict v-yes">Changes the job</span><div class="sq-line"><b>AI takes</b><span>The admin and first-pass review</span></div><div class="sq-line"><b>Humans keep</b><span>Approving; engineers still fix</span></div></div></div><div class="sq-card rv" tabindex="0"><span class="sq-n">03</span><p class="q">Will AI kill the need?</p><span class="sq-hint">Click to reveal</span>
+<div class="sq-ans"><span class="verdict v-part">At risk</span><div class="sq-line"><b>Helps</b><span>Better models make it stronger</span></div><div class="sq-line"><b>Threatens</b><span>Microsoft, Slack and GitHub building their own agents</span></div></div></div></div>
 </section>
 
 <!-- 7 Risks & pilot -->
 <section class="slide">
   <div class="top"><p class="kicker">6 · Limitations &amp; next steps</p><span class="who">🎤 Yuliya · ~1 min</span></div>
   <h2>Start small, measure, decide</h2>
-  <div class="grid g2">
-    <div class="card a"><h3>⚠️ Risks</h3><ul><li>Mistakes happen: it once gave the wrong meeting (a human caught it)</li><li>False positives in code review = noisy tickets</li><li>Access to mail, Git and Jira = privacy and security</li><li>$3,000 / month minimum</li></ul></div>
-    <div class="card o"><h3>🧪 1-month pilot · 10 managers</h3><ul><li>Code read-only; tickets only after approval</li><li>Measure hours saved and % of tickets accepted</li><li>Target 3 h / day · go if ≥ 1 h / day</li></ul></div>
+  <div class="rm-head"><span>Risk</span><span></span><span>How the pilot contains it</span></div>
+  <div class="rm-row" style="--d:0.20s"><div class="rm-risk"><b>⚠️ Mistakes happen</b><span>It once gave the wrong meeting (a human caught it)</span></div><span class="rm-arr">→</span><div class="rm-fix"><b>🛡️ Humans approve exceptions</b></div></div><div class="rm-row" style="--d:0.38s"><div class="rm-risk"><b>⚠️ Noisy tickets</b><span>False positives in code review</span></div><span class="rm-arr">→</span><div class="rm-fix"><b>🛡️ Tickets only after approval · track % accepted</b></div></div><div class="rm-row" style="--d:0.56s"><div class="rm-risk"><b>⚠️ Privacy & security</b><span>Access to mail, Git and Jira</span></div><span class="rm-arr">→</span><div class="rm-fix"><b>🛡️ Code read-only during the pilot</b></div></div><div class="rm-row" style="--d:0.74s"><div class="rm-risk"><b>⚠️ Cost</b><span>$3,000 / month minimum</span></div><span class="rm-arr">→</span><div class="rm-fix"><b>🛡️ One month, then a go / no-go call</b></div></div>
+  <div class="gg">
+    <div class="gg-lab"><b>🧪 1-month pilot · 10 managers</b><span>Measure hours saved per manager per day</span></div>
+    <div class="gg-track">
+      <div class="gg-fill"></div>
+      <div class="gg-mark go" style="left:33.33%"><span>GO ≥ 1 h / day</span></div>
+      <div class="gg-mark tg" style="left:100%"><span>Target 3 h / day</span></div>
+      <span class="gg-zero">0 h</span>
+    </div>
   </div>
 </section>
 
@@ -358,6 +401,18 @@ th{color:var(--muted);font-weight:600;font-size:.88em;text-transform:uppercase;l
   var mo=new MutationObserver(sync);
   document.querySelectorAll('.slide').forEach(function(s){mo.observe(s,{attributes:true,attributeFilter:['class']});});
   sync();
+})();
+</script>
+<script>
+(function(){
+  function grp(){var s=document.querySelector('.slide.active.rv-group');return s;}
+  function revealNext(s){if(!s)return false;var n=s.querySelector('.rv:not(.shown)');if(!n)return false;n.classList.add('shown');return true;}
+  document.querySelectorAll('.rv').forEach(function(c){
+    c.addEventListener('click',function(e){e.stopPropagation();c.classList.add('shown');});
+    c.addEventListener('keydown',function(e){if(e.key==='Enter'){e.stopPropagation();c.classList.add('shown');}});
+  });
+  document.getElementById('next').addEventListener('click',function(e){if(revealNext(grp()))e.stopImmediatePropagation();},true);
+  document.addEventListener('keydown',function(e){if(e.target.classList&&e.target.classList.contains('rv'))return;if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1&&revealNext(grp())){e.preventDefault();e.stopImmediatePropagation();}},true);
 })();
 </script>
 </body>
