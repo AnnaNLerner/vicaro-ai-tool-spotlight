@@ -387,10 +387,7 @@ th{color:var(--muted);font-weight:600;font-size:.88em;text-transform:uppercase;l
   function reveal(p){if(!p||p.classList.contains('shown'))return false;p.classList.add('shown');return true;}
   polls.forEach(function(p){
     p.querySelector('.poll-btn').addEventListener('click',function(e){e.stopPropagation();reveal(p);});
-    p.closest('.slide').addEventListener('click',function(){reveal(p);});
   });
-  document.getElementById('next').addEventListener('click',function(e){if(reveal(active()))e.stopImmediatePropagation();},true);
-  document.addEventListener('keydown',function(e){if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1&&reveal(active())){e.preventDefault();e.stopImmediatePropagation();}},true);
 })();
 </script>
 <script>
